@@ -31,7 +31,18 @@ public class ScheduleController {
     public ResponseEntity<ScheduleResponseDto> findScheduleById(@PathVariable Long scheduleId){
         return ResponseEntity.ok(scheduleService.findScheduleById(scheduleId));
     }
+    @PutMapping("/{scheduleId}")
+    public ResponseEntity<ScheduleResponseDto> updateSchedule(
+            @PathVariable Long scheduleId,
+            @RequestBody ScheduleRequestDto requestDto) {
+        return ResponseEntity.ok(scheduleService.updateSchedule(scheduleId, requestDto));
+    }
 
+    @DeleteMapping("/{scheduleId}")
+    public ResponseEntity<Void> deleteSchedule(@PathVariable Long scheduleId) {
+        scheduleService.deleteSchedule(scheduleId);
+        return ResponseEntity.ok().build();
+    }
 
 
 }
