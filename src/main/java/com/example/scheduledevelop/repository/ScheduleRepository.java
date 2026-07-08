@@ -1,4 +1,7 @@
-package com.example.scheduledevelop.Repository;
+package com.example.scheduledevelop.repository;
 
-public class ScheduleRepository {
+import com.example.scheduledevelop.entity.Schedule;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
 }
