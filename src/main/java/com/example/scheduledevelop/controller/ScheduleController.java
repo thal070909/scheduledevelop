@@ -8,6 +8,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/schedules")
 @RequiredArgsConstructor
@@ -20,4 +22,16 @@ public class ScheduleController {
         ScheduleResponseDto responseDto = scheduleService.createSchedule(requestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
     }
+    @GetMapping
+    public ResponseEntity<List<ScheduleResponseDto>> findAllSchedules(){
+        return ResponseEntity.ok(scheduleService.findAllSchedules());
+    }
+
+    @GetMapping("/{ScheduleId}")
+    public ResponseEntity<ScheduleResponseDto> findScheduleById(@PathVariable Long scheduleId){
+        return ResponseEntity.ok(scheduleService.findScheduleById(scheduleId));
+    }
+
+
+
 }

@@ -7,6 +7,8 @@ import com.example.scheduledevelop.repository.ScheduleRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ScheduleService {
@@ -22,4 +24,14 @@ public class ScheduleService {
         Schedule savedSchedule = scheduleRepository.save(schedule);
         return new ScheduleResponseDto(savedSchedule);
     }
-}
+    public List<ScheduleResponseDto> findAllSchedules() {
+        return scheduleRepository.findAll().stream()
+                .map(ScheduleResponseDto::new)
+                .toList();
+    }
+
+    public ScheduleResponseDto findScheduleById(Long id) {
+        Schedule schedule = scheduleRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("해당 일정이 존재하지 않습니다. id=" + id));
+        return new ScheduleResponseDto(schedule);
+    }}
